@@ -1,0 +1,60 @@
+{
+  "approved_count": 2,
+  "files": [
+    {
+      "bytes": 1228,
+      "line_schema": "approved-public-identifiers/3",
+      "lines": 2,
+      "name": "checks.ndjson.gz",
+      "sha256": "1ebf57cb0d968104a70033dd8db6dc1bc624526c90a5779bcbf258e9201d817d"
+    },
+    {
+      "bytes": 199,
+      "line_schema": "paper-checks-bulk-lifecycle/1",
+      "lines": 5,
+      "name": "lifecycle.ndjson.gz",
+      "sha256": "bc138bfd789f0a9da778fc2d91ab1d04f71c16ff95377c1156449dcfa367a52e"
+    }
+  ],
+  "generation": "00000000-0000-4000-8000-000000000001",
+  "head_event_id": "00000000-0000-4000-8000-000000000305",
+  "not_included": [
+    "Everything real: this release is an example about fictional papers"
+  ],
+  "notices": [
+    "Each check is its source's assertion about one paper, not a verdict on it."
+  ],
+  "policy_fingerprint": "0000000000000000000000000000000000000000000000000000000000000000",
+  "policy_version": "example/1",
+  "release_id": "00000000-0000-4000-8000-000000000001-5",
+  "schema_version": "paper-checks-bulk-release/1",
+  "sources": [
+    {
+      "credits": [
+        {
+          "credit_text": "Fictional Recompute, an example that checks no real paper",
+          "license_uri": "https://creativecommons.org/licenses/by/4.0/",
+          "source_name": "Fictional Recompute",
+          "source_uri": "https://recompute.example.org/"
+        }
+      ],
+      "records": 1,
+      "source_id": "recompute",
+      "source_key": "recompute"
+    },
+    {
+      "credits": [
+        {
+          "credit_text": "Fictional Scan, an example that checks no real paper",
+          "license_uri": null,
+          "source_name": "Fictional Scan",
+          "source_uri": "https://scan.example.org/"
+        }
+      ],
+      "records": 1,
+      "source_id": "scan",
+      "source_key": "scan"
+    }
+  ],
+  "upto": 5
+}

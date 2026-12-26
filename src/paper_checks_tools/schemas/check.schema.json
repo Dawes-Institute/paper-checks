@@ -1,0 +1,648 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:paper-checks:check:3",
+  "title": "A check (approved-public-identifiers/3)",
+  "$ref": "#/$defs/Check",
+  "$defs": {
+    "Capture": {
+      "description": "The file the first SaneCite records were read from.",
+      "additionalProperties": false,
+      "properties": {
+        "basis": {
+          "const": "source_reported",
+          "type": "string"
+        },
+        "byte_length": {
+          "maximum": 16777216,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "observed_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "scope": {
+          "enum": [
+            "original_full_csv",
+            "retained_capture"
+          ],
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "basis",
+        "byte_length",
+        "observed_at",
+        "scope",
+        "sha256"
+      ],
+      "type": "object"
+    },
+    "Check": {
+      "description": "One check: one line of checks.ndjson.gz.",
+      "additionalProperties": false,
+      "properties": {
+        "correction_notice": {
+          "$ref": "#/$defs/CorrectionNotice"
+        },
+        "fields": {
+          "$ref": "#/$defs/CheckFields"
+        },
+        "identifier_association": {
+          "enum": [
+            "source_reported",
+            "registry_matched_from_source_description"
+          ],
+          "type": "string"
+        },
+        "identifier_mapping_verification": {
+          "const": "not_asserted",
+          "type": "string"
+        },
+        "moderation_status": {
+          "const": "approved",
+          "type": "string"
+        },
+        "policy_fingerprint": {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        "policy_version": {
+          "maxLength": 100,
+          "minLength": 1,
+          "type": "string"
+        },
+        "public_sequence": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "publication_event_id": {
+          "format": "uuid",
+          "type": "string"
+        },
+        "publication_id": {
+          "format": "uuid",
+          "type": "string"
+        },
+        "publication_revision_id": {
+          "format": "uuid",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "approved-public-identifiers/3",
+          "type": "string"
+        }
+      },
+      "required": [
+        "fields",
+        "identifier_association",
+        "identifier_mapping_verification",
+        "moderation_status",
+        "policy_fingerprint",
+        "policy_version",
+        "public_sequence",
+        "publication_event_id",
+        "publication_id",
+        "publication_revision_id",
+        "schema_version"
+      ],
+      "type": "object"
+    },
+    "CheckFields": {
+      "description": "What is published: the paper, the credit and the source's assertion.",
+      "additionalProperties": false,
+      "properties": {
+        "source_assertion": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/EarlySaneCiteAssertion"
+            },
+            {
+              "$ref": "#/$defs/SourceAssertion"
+            }
+          ]
+        },
+        "source_attribution": {
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/EarlySaneCiteCredit"
+              },
+              {
+                "$ref": "#/$defs/Credit"
+              }
+            ]
+          },
+          "maxItems": 1,
+          "minItems": 1,
+          "type": "array"
+        },
+        "work_identifiers": {
+          "items": {
+            "$ref": "#/$defs/PaperIdentifier"
+          },
+          "maxItems": 2,
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "source_assertion",
+        "source_attribution",
+        "work_identifiers"
+      ],
+      "type": "object"
+    },
+    "Column": {
+      "description": "One column of an items field.",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "enum",
+            "text",
+            "flag",
+            "count",
+            "date",
+            "producer_text",
+            "image"
+          ],
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 100,
+          "minLength": 1,
+          "type": "string"
+        },
+        "name": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "label",
+        "name"
+      ],
+      "type": "object"
+    },
+    "CorrectionNotice": {
+      "description": "Present when this check replaced an earlier public revision.",
+      "additionalProperties": false,
+      "properties": {
+        "corrected_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "supersedes_publication_revision_id": {
+          "format": "uuid",
+          "type": "string"
+        }
+      },
+      "required": [
+        "corrected_at",
+        "supersedes_publication_revision_id"
+      ],
+      "type": "object"
+    },
+    "Credit": {
+      "description": "The credit the source must be given. A null license_uri means that the source declares no licence.",
+      "additionalProperties": false,
+      "properties": {
+        "credit_text": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "type": "string"
+        },
+        "license_uri": {
+          "anyOf": [
+            {
+              "maxLength": 2048,
+              "pattern": "^https://",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "modification_notice": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "type": "string"
+        },
+        "scope": {
+          "enum": [
+            "selected_metadata_only",
+            "selected_metadata_and_producer_statement"
+          ],
+          "type": "string"
+        },
+        "source_name": {
+          "maxLength": 200,
+          "minLength": 1,
+          "type": "string"
+        },
+        "source_uri": {
+          "maxLength": 2048,
+          "pattern": "^https://",
+          "type": "string"
+        }
+      },
+      "required": [
+        "credit_text",
+        "license_uri",
+        "modification_notice",
+        "scope",
+        "source_name",
+        "source_uri"
+      ],
+      "type": "object"
+    },
+    "EarlySaneCiteAssertion": {
+      "description": "The assertion on the first SaneCite records.",
+      "additionalProperties": false,
+      "properties": {
+        "assertion_kind": {
+          "const": "source_reported_substantive_support_to_retracted_work",
+          "type": "string"
+        },
+        "capture": {
+          "$ref": "#/$defs/Capture"
+        },
+        "checked_work_identifiers": {
+          "items": {
+            "$ref": "#/$defs/PaperIdentifier"
+          },
+          "maxItems": 2,
+          "minItems": 1,
+          "type": "array"
+        },
+        "cited_work_identifiers": {
+          "items": {
+            "$ref": "#/$defs/PaperIdentifier"
+          },
+          "maxItems": 100,
+          "type": "array"
+        },
+        "identifier_association": {
+          "const": "source_reported",
+          "type": "string"
+        },
+        "identifier_mapping_verification": {
+          "const": "not_asserted",
+          "type": "string"
+        },
+        "mentioned_in_passing_count": {
+          "maximum": 9999999,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "quotation_content_included": {
+          "const": false,
+          "type": "boolean"
+        },
+        "reading_state": {
+          "const": "machine_pending_human_review",
+          "type": "string"
+        },
+        "reference_list_completeness": {
+          "const": "not_asserted",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "sanecite-source-assertion/1",
+          "type": "string"
+        },
+        "scope": {
+          "const": "corrected_lists_aggregate_only",
+          "type": "string"
+        },
+        "source_authenticity": {
+          "const": "not_verified",
+          "type": "string"
+        },
+        "source_name": {
+          "const": "SaneCite",
+          "type": "string"
+        },
+        "source_uri": {
+          "const": "https://sanecite.com/data/phase2/flags_by_paper.csv",
+          "type": "string"
+        },
+        "support_count": {
+          "maximum": 9999999,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "temporal_basis": {
+          "const": "not_reported",
+          "type": "string"
+        },
+        "upstream_release_status": {
+          "const": "not_reported",
+          "type": "string"
+        },
+        "upstream_release_version": {
+          "type": "null"
+        },
+        "whole_paper_result": {
+          "const": "not_asserted",
+          "type": "string"
+        }
+      },
+      "required": [
+        "assertion_kind",
+        "capture",
+        "checked_work_identifiers",
+        "cited_work_identifiers",
+        "identifier_association",
+        "identifier_mapping_verification",
+        "mentioned_in_passing_count",
+        "quotation_content_included",
+        "reading_state",
+        "reference_list_completeness",
+        "schema_version",
+        "scope",
+        "source_authenticity",
+        "source_name",
+        "source_uri",
+        "support_count",
+        "temporal_basis",
+        "upstream_release_status",
+        "upstream_release_version",
+        "whole_paper_result"
+      ],
+      "type": "object"
+    },
+    "EarlySaneCiteCredit": {
+      "description": "The credit on the first SaneCite records.",
+      "additionalProperties": false,
+      "properties": {
+        "credit_text": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "type": "string"
+        },
+        "license_uri": {
+          "const": "https://creativecommons.org/licenses/by/4.0/",
+          "type": "string"
+        },
+        "modification_notice": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "type": "string"
+        },
+        "scope": {
+          "enum": [
+            "selected_metadata_only",
+            "selected_metadata_and_producer_statement"
+          ],
+          "type": "string"
+        },
+        "source_name": {
+          "const": "SaneCite",
+          "type": "string"
+        },
+        "source_uri": {
+          "const": "https://sanecite.com/data",
+          "type": "string"
+        }
+      },
+      "required": [
+        "credit_text",
+        "license_uri",
+        "modification_notice",
+        "scope",
+        "source_name",
+        "source_uri"
+      ],
+      "type": "object"
+    },
+    "Field": {
+      "description": "One value the source reported. A field of kind items is a list of rows, each with a value for every column.",
+      "additionalProperties": false,
+      "properties": {
+        "columns": {
+          "items": {
+            "$ref": "#/$defs/Column"
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "type": "array"
+        },
+        "kind": {
+          "enum": [
+            "enum",
+            "text",
+            "flag",
+            "count",
+            "date",
+            "producer_text",
+            "items"
+          ],
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 100,
+          "minLength": 1,
+          "type": "string"
+        },
+        "name": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "items": {
+                "additionalProperties": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "type": "object"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "label",
+        "name",
+        "value"
+      ],
+      "type": "object"
+    },
+    "PaperIdentifier": {
+      "description": "A DOI in lower case with no prefix, or a PubMed ID.",
+      "additionalProperties": false,
+      "properties": {
+        "scheme": {
+          "enum": [
+            "doi",
+            "pmid"
+          ],
+          "type": "string"
+        },
+        "value": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "scheme",
+        "value"
+      ],
+      "type": "object"
+    },
+    "SourceAssertion": {
+      "description": "What the source reported about the paper. It is the source's assertion, not a verdict on the paper.",
+      "additionalProperties": false,
+      "properties": {
+        "assertion_kind": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "type": "string"
+        },
+        "check_description": {
+          "maxLength": 600,
+          "minLength": 1,
+          "type": "string"
+        },
+        "checked_work_identifiers": {
+          "items": {
+            "$ref": "#/$defs/PaperIdentifier"
+          },
+          "maxItems": 2,
+          "minItems": 1,
+          "type": "array"
+        },
+        "credit_scope": {
+          "enum": [
+            "selected_metadata_only",
+            "selected_metadata_and_producer_statement"
+          ],
+          "type": "string"
+        },
+        "definition_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        "fields": {
+          "items": {
+            "$ref": "#/$defs/Field"
+          },
+          "maxItems": 32,
+          "minItems": 1,
+          "type": "array"
+        },
+        "identifier_association": {
+          "enum": [
+            "source_reported",
+            "registry_matched_from_source_description"
+          ],
+          "type": "string"
+        },
+        "identifier_mapping_verification": {
+          "const": "not_asserted",
+          "type": "string"
+        },
+        "producer_text_included": {
+          "type": "boolean"
+        },
+        "reading_state": {
+          "enum": [
+            "machine_pending_human_review",
+            "human_assessment_pending_review"
+          ],
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "source-assertion/2",
+          "type": "string"
+        },
+        "scientific_review": {
+          "const": "not_asserted",
+          "type": "string"
+        },
+        "source_authenticity": {
+          "const": "not_verified",
+          "type": "string"
+        },
+        "source_id": {
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "source_item_uri": {
+          "maxLength": 2048,
+          "pattern": "^https://",
+          "type": "string"
+        },
+        "source_name": {
+          "maxLength": 200,
+          "minLength": 1,
+          "type": "string"
+        },
+        "source_uri": {
+          "maxLength": 2048,
+          "pattern": "^https://",
+          "type": "string"
+        },
+        "whole_paper_result": {
+          "const": "not_asserted",
+          "type": "string"
+        }
+      },
+      "required": [
+        "assertion_kind",
+        "checked_work_identifiers",
+        "credit_scope",
+        "definition_sha256",
+        "fields",
+        "identifier_association",
+        "identifier_mapping_verification",
+        "producer_text_included",
+        "reading_state",
+        "schema_version",
+        "scientific_review",
+        "source_authenticity",
+        "source_id",
+        "source_item_uri",
+        "source_name",
+        "source_uri",
+        "whole_paper_result"
+      ],
+      "type": "object"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "paper-checks-tools"
+version = "0.1.0"
+description = "Check and read releases of the Paper Checks dataset"
+readme = "README.md"
+license = "Apache-2.0 AND CC0-1.0"
+license-files = ["LICENSE", "src/paper_checks_tools/schemas/LICENSE"]
+authors = [{ name = "Robyn Dawes Institute for the Improvement of Science" }]
+requires-python = ">=3.11"
+dependencies = ["jsonschema-rs>=0.30,<1"]
+
+[project.scripts]
+paper-checks = "paper_checks_tools.cli:main"
+
+[dependency-groups]
+dev = ["mypy>=1.15,<2", "pytest>=8,<10", "ruff>=0.11,<1"]
+
+[tool.pytest.ini_options]
+pythonpath = ["scripts", "tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+strict = true
+files = ["src", "scripts"]

@@ -1,0 +1,184 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:paper-checks:bulk-release:1",
+  "title": "A release's manifest (paper-checks-bulk-release/1)",
+  "$ref": "#/$defs/Manifest",
+  "$defs": {
+    "File": {
+      "description": "One data file.",
+      "additionalProperties": false,
+      "properties": {
+        "bytes": {
+          "type": "integer"
+        },
+        "line_schema": {
+          "type": "string"
+        },
+        "lines": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "bytes",
+        "line_schema",
+        "lines",
+        "name",
+        "sha256"
+      ],
+      "type": "object"
+    },
+    "Manifest": {
+      "description": "manifest.json: what a release holds and how to check every file.",
+      "additionalProperties": false,
+      "properties": {
+        "approved_count": {
+          "type": "integer"
+        },
+        "files": {
+          "items": {
+            "$ref": "#/$defs/File"
+          },
+          "type": "array"
+        },
+        "generation": {
+          "format": "uuid",
+          "type": "string"
+        },
+        "head_event_id": {
+          "format": "uuid",
+          "type": "string"
+        },
+        "not_included": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "notices": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "policy_fingerprint": {
+          "type": "string"
+        },
+        "policy_version": {
+          "type": "string"
+        },
+        "release_id": {
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "paper-checks-bulk-release/1",
+          "type": "string"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/Source"
+          },
+          "type": "array"
+        },
+        "upto": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "approved_count",
+        "files",
+        "generation",
+        "head_event_id",
+        "not_included",
+        "notices",
+        "policy_fingerprint",
+        "policy_version",
+        "release_id",
+        "schema_version",
+        "sources",
+        "upto"
+      ],
+      "type": "object"
+    },
+    "Source": {
+      "description": "One source: how many checks, and each distinct credit they carry.",
+      "additionalProperties": false,
+      "properties": {
+        "credits": {
+          "items": {
+            "$ref": "#/$defs/SourceCredit"
+          },
+          "type": "array"
+        },
+        "records": {
+          "type": "integer"
+        },
+        "source_id": {
+          "type": "string"
+        },
+        "source_key": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "credits",
+        "records",
+        "source_id",
+        "source_key"
+      ],
+      "type": "object"
+    },
+    "SourceCredit": {
+      "description": "A credit, as the source's checks carry it.",
+      "additionalProperties": false,
+      "properties": {
+        "credit_text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "license_uri": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_name": {
+          "type": "string"
+        },
+        "source_uri": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "credit_text",
+        "license_uri",
+        "source_name",
+        "source_uri"
+      ],
+      "type": "object"
+    }
+  }
+}

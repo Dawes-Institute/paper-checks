@@ -1,0 +1,3 @@
+# The example is checked byte for byte.
+example/manifest.json text eol=lf
+*.gz binary

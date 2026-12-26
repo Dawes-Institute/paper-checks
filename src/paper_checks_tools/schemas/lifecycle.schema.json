@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:paper-checks:bulk-lifecycle:1",
+  "title": "A lifecycle event (paper-checks-bulk-lifecycle/1)",
+  "$ref": "#/$defs/LifecycleEvent",
+  "$defs": {
+    "LifecycleEvent": {
+      "description": "One line of lifecycle.ndjson.gz: one event, by identifiers only.",
+      "additionalProperties": false,
+      "properties": {
+        "event_kind": {
+          "enum": [
+            "initial",
+            "revision",
+            "withdrawn"
+          ],
+          "type": "string"
+        },
+        "prior_revision_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "public_sequence": {
+          "type": "integer"
+        },
+        "publication_event_id": {
+          "format": "uuid",
+          "type": "string"
+        },
+        "publication_id": {
+          "format": "uuid",
+          "type": "string"
+        },
+        "publication_revision_id": {
+          "format": "uuid",
+          "type": "string"
+        }
+      },
+      "required": [
+        "event_kind",
+        "prior_revision_id",
+        "public_sequence",
+        "publication_event_id",
+        "publication_id",
+        "publication_revision_id"
+      ],
+      "type": "object"
+    }
+  }
+}

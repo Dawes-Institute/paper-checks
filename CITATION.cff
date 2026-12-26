@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: If you use the validator or the format, please cite it as below. For data, credit each check's source as the check says.
+type: software
+title: Paper Checks
+authors:
+  - name: Robyn Dawes Institute for the Improvement of Science
+license: Apache-2.0
+repository-code: https://github.com/Dawes-Institute/paper-checks
